@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Новая заявка{% endblock %}
+{% block content %}
+<h1>Новая заявка</h1>
+<form class="form" method="post">
+    <label>Помещение
+        <select name="room_id">
+            <option value="">— выберите —</option>
+            {% for r in rooms %}
+            <option value="{{ r.id }}" {% if form.get('room_id') == r.id|string %}selected{% endif %}>{{ r.name }} ({{ r.type }})</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>Дата начала <input type="date" name="start_date" value="{{ form.get('start_date', '') }}"></label>
+    <label>Способ оплаты <input type="text" name="payment_method" placeholder="Очное посещение или СБП" value="{{ form.get('payment_method', '') }}"></label>
+    <button type="submit">Отправить</button>
+</form>
+{% endblock %}

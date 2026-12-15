@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Регистрация{% endblock %}
+{% block content %}
+<h1>Регистрация</h1>
+<form class="form" method="post">
+    <label>Логин <input type="text" name="login" value="{{ form.get('login', '') }}"></label>
+    <label>Пароль <input type="password" name="password"></label>
+    <label>ФИО <input type="text" name="full_name" value="{{ form.get('full_name', '') }}"></label>
+    <label>Телефон <input type="text" name="phone" placeholder="8(XXX)XXX-XX-XX" value="{{ form.get('phone', '') }}"></label>
+    <label>Email <input type="text" name="email" value="{{ form.get('email', '') }}"></label>
+    <button type="submit">Создать пользователя</button>
+</form>
+<p>Уже зарегистрированы? <a href="{{ url_for('login') }}">Вход</a></p>
+{% endblock %}
