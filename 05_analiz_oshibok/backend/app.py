@@ -129,7 +129,9 @@ def admin():
 @role_required('admin')
 def change_status(app_id):
     status = request.form.get('status')
-    if status in applications.STATUSES:
+    if not applications.get(app_id):
+        flash('Заявка не найдена', 'error')
+    elif status in applications.STATUSES:
         applications.set_status(app_id, status)
         flash('Статус заявки изменён', 'success')
     else:

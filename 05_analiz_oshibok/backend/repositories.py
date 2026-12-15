@@ -57,5 +57,10 @@ class ApplicationRepository:
             'JOIN rooms r ON r.id = a.room_id JOIN users u ON u.id = a.user_id ORDER BY a.created_at DESC'
         )
 
+    def get(self, app_id):
+        if app_id > 2147483647:  # больше максимального INT в MySQL — такой заявки быть не может
+            return None
+        return self.db.fetch_one('SELECT * FROM applications WHERE id = %s', (app_id,))
+
     def set_status(self, app_id, status):
         self.db.execute('UPDATE applications SET status = %s WHERE id = %s', (status, app_id))
