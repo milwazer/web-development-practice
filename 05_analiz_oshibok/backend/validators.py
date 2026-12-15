@@ -47,7 +47,7 @@ class ApplicationValidator:
         room_id = form.get('room_id', '')
         start_date = form.get('start_date', '')
         payment = form.get('payment_method', '').strip()
-        if not re.fullmatch(r'[0-9]+', room_id) or not self.rooms.get(int(room_id)):
+        if not re.fullmatch(r'[0-9]{1,9}', room_id) or not self.rooms.get(int(room_id)):
             errors.append('Выберите помещение')
         try:
             if date.fromisoformat(start_date) < date.today():
