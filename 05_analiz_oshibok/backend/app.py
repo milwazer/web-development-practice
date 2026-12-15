@@ -60,7 +60,15 @@ def register():
                 flash(e, 'error')
             return render_template('register.html', form=request.form)
         f = request.form
-        users.create(f['login'].strip(), f['password'], f['full_name'].strip(), f['email'].strip(), f['phone'].strip())
+        try:
+            users.create(f['login'].strip(), f['password'], f['full_name'].strip(),
+                         f['email'].strip(), f['phone'].strip())
+        except mysql.connector.IntegrityError as e:
+            # 1062 — такой логин успели занять между проверкой и записью
+            if e.errno != errorcode.ER_DUP_ENTRY:
+                raise
+            flash('Такой логин уже занят', 'error')
+            return render_template('register.html', form=request.form)
         flash('Регистрация прошла успешно, войдите в систему', 'success')
         return redirect(url_for('login'))
     return render_template('register.html', form={})
