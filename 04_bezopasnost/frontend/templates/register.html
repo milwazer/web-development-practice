@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Регистрация{% endblock %}
+{% block content %}
+<h1>Регистрация</h1>
+<form class="form" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Логин <input type="text" name="login" required minlength="6" maxlength="50" pattern="[A-Za-z0-9]+" title="Только латиница и цифры, не меньше 6 символов" value="{{ form.get('login', '') }}"></label>
+    <label>Пароль <input type="password" name="password" required minlength="8" maxlength="100" title="Не меньше 8 символов"></label>
+    <label>ФИО <input type="text" name="full_name" required maxlength="150" pattern="[А-Яа-яЁё ]+" title="Только кириллица и пробелы" value="{{ form.get('full_name', '') }}"></label>
+    <label>Телефон <input type="tel" name="phone" required pattern="8\(\d{3}\)\d{3}-\d{2}-\d{2}" title="Формат 8(XXX)XXX-XX-XX" placeholder="8(XXX)XXX-XX-XX" value="{{ form.get('phone', '') }}"></label>
+    <label>Email <input type="email" name="email" required maxlength="100" value="{{ form.get('email', '') }}"></label>
+    <button type="submit">Создать пользователя</button>
+</form>
+<p>Уже зарегистрированы? <a href="{{ url_for('login') }}">Вход</a></p>
+{% endblock %}

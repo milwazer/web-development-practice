@@ -1,0 +1,127 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #222;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 12px 30px;
+    background: #1f4e79;
+}
+
+.logo {
+    color: #fff;
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.nav a {
+    color: #fff;
+    margin-left: 18px;
+    text-decoration: none;
+}
+
+.nav a:hover {
+    text-decoration: underline;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 20px 30px;
+    background: #fff;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table th,
+.table td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: left;
+}
+
+.table th {
+    background: #e8eef5;
+}
+
+.form {
+    max-width: 400px;
+}
+
+.form label {
+    display: block;
+    margin-bottom: 12px;
+}
+
+.form input,
+.form select {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 4px;
+    padding: 8px;
+    border: 1px solid #aaa;
+}
+
+button,
+.button {
+    padding: 8px 16px;
+    background: #1f4e79;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+
+button:hover,
+.button:hover {
+    background: #163a5a;
+}
+
+.logout-form {
+    display: inline;
+    margin-left: 18px;
+}
+
+.logout-form button {
+    padding: 0;
+    background: none;
+    color: #fff;
+    font: inherit;
+}
+
+.logout-form button:hover {
+    background: none;
+    text-decoration: underline;
+}
+
+.status-form {
+    display: flex;
+    gap: 6px;
+}
+
+.message {
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+.message.error {
+    background: #fde2e2;
+    color: #a00;
+}
+
+.message.success {
+    background: #e2f5e2;
+    color: #060;
+}
