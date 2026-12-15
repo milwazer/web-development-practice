@@ -1,7 +1,9 @@
 import os
 from datetime import date
 
+import mysql.connector
 from flask import Flask, render_template, request, redirect, url_for, session, flash
+from mysql.connector import errorcode
 
 from config import Config
 from database import Database
@@ -32,6 +34,16 @@ def bad_request(e):
 @app.errorhandler(403)
 def forbidden(e):
     return render_template('error.html', code=403, text='Доступ запрещён.'), 403
+
+
+@app.errorhandler(mysql.connector.Error)
+def database_error(e):
+    # Ошибку пишем в журнал сервера, а пользователю показываем понятную страницу
+    app.logger.error('Ошибка БД: %s', e)
+    if e.errno == errorcode.CR_CONN_HOST_ERROR:
+        return render_template('error.html', code=503,
+                               text='База данных временно недоступна. Попробуйте позже.'), 503
+    return render_template('error.html', code=500, text='Ошибка при работе с базой данных.'), 500
 
 
 @app.route('/')
