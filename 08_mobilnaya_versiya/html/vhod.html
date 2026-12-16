@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Вход – Конференции.РФ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <a class="logo" href="#">Конференции<span>.РФ</span></a>
+    <input type="checkbox" id="menu-toggle">
+    <label class="burger" for="menu-toggle" aria-label="Меню"><span></span><span></span><span></span></label>
+    <nav>
+        <a href="#">Помещения</a>
+        <a href="vhod.html" class="active">Вход</a>
+        <a href="registraciya.html">Регистрация</a>
+    </nav>
+</header>
+<main>
+    <div class="message error-msg">Неверный логин или пароль</div>
+    <form class="card">
+        <h1>Вход</h1>
+        <label for="login">Логин</label>
+        <input id="login" name="login" value="mariya2027" required>
+        <label for="password">Пароль</label>
+        <input id="password" name="password" type="password" required>
+        <button class="btn" type="submit">Войти</button>
+        <p class="link-line">Еще не зарегистрированы? <a href="registraciya.html">Регистрация</a></p>
+    </form>
+</main>
+</body>
+</html>

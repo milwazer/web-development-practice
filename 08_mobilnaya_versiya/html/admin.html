@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Панель администратора – Конференции.РФ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <a class="logo" href="#">Конференции<span>.РФ</span></a>
+    <input type="checkbox" id="menu-toggle">
+    <label class="burger" for="menu-toggle" aria-label="Меню"><span></span><span></span><span></span></label>
+    <nav>
+        <a href="#">Помещения</a>
+        <a href="admin.html" class="active">Панель администратора</a>
+        <a href="vhod.html" class="logout">Выйти</a>
+    </nav>
+</header>
+<main>
+    <h1>Панель администратора</h1>
+    <form class="filter">
+        <label for="filter" class="first">Фильтр по статусу</label>
+        <select id="filter" name="status">
+            <option selected>Все заявки</option>
+            <option>Новая</option>
+            <option>Мероприятие назначено</option>
+            <option>Завершено</option>
+        </select>
+    </form>
+    <div class="card">
+        <div class="title-row">
+            <h2>Заявка № 12</h2>
+            <span class="badge new">Новая</span>
+        </div>
+        <p class="who"><b>Иванова Мария Сергеевна</b><br><small>8(912)345-67-89</small></p>
+        <dl class="info">
+            <div><dt>Помещение</dt><dd>Аудитория 205</dd></div>
+            <div><dt>Дата начала</dt><dd>20.01.2027</dd></div>
+            <div><dt>Оплата</dt><dd>СБП</dd></div>
+            <div><dt>Подана</dt><dd>14.12.2026</dd></div>
+        </dl>
+        <form class="status-form">
+            <select id="status12" name="status" aria-label="Статус заявки">
+                <option selected>Новая</option>
+                <option>Мероприятие назначено</option>
+                <option>Завершено</option>
+            </select>
+            <button class="btn blue" type="submit">Сохранить</button>
+        </form>
+    </div>
+    <div class="card">
+        <div class="title-row">
+            <h2>Заявка № 10</h2>
+            <span class="badge set">Мероприятие назначено</span>
+        </div>
+        <p class="who"><b>Петров Алексей Игоревич</b><br><small>8(903)111-22-33</small></p>
+        <dl class="info">
+            <div><dt>Помещение</dt><dd>Коворкинг «Старт»</dd></div>
+            <div><dt>Дата начала</dt><dd>15.12.2026</dd></div>
+            <div><dt>Оплата</dt><dd>Очное посещение</dd></div>
+            <div><dt>Подана</dt><dd>01.12.2026</dd></div>
+        </dl>
+        <form class="status-form">
+            <select id="status10" name="status" aria-label="Статус заявки">
+                <option>Новая</option>
+                <option selected>Мероприятие назначено</option>
+                <option>Завершено</option>
+            </select>
+            <button class="btn blue" type="submit">Сохранить</button>
+        </form>
+    </div>
+</main>
+</body>
+</html>

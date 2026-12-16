@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Мои заявки – Конференции.РФ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <a class="logo" href="#">Конференции<span>.РФ</span></a>
+    <input type="checkbox" id="menu-toggle">
+    <label class="burger" for="menu-toggle" aria-label="Меню"><span></span><span></span><span></span></label>
+    <nav>
+        <a href="#">Помещения</a>
+        <a href="zayavki.html" class="active">Мои заявки</a>
+        <a href="novaya_zayavka.html">Новая заявка</a>
+        <a href="kabinet.html">Личный кабинет</a>
+        <a href="vhod.html" class="logout">Выйти</a>
+    </nav>
+</header>
+<main>
+    <div class="title-row">
+        <h1>Мои заявки</h1>
+        <a class="btn small" href="novaya_zayavka.html">Создать заявку</a>
+    </div>
+    <div class="card">
+        <h2>Аудитория 205</h2>
+        <div class="type">Тип помещения: аудитория</div>
+        <span class="badge new">Новая</span>
+        <dl class="info">
+            <div><dt>Дата начала</dt><dd>20.01.2027</dd></div>
+            <div><dt>Оплата</dt><dd>СБП</dd></div>
+            <div><dt>Подана</dt><dd>14.12.2026</dd></div>
+        </dl>
+    </div>
+    <div class="card">
+        <h2>Кинозал</h2>
+        <div class="type">Тип помещения: кинозал</div>
+        <span class="badge done">Завершено</span>
+        <dl class="info">
+            <div><dt>Дата начала</dt><dd>05.12.2026</dd></div>
+            <div><dt>Оплата</dt><dd>СБП</dd></div>
+            <div><dt>Подана</dt><dd>20.11.2026</dd></div>
+        </dl>
+        <details>
+            <summary class="btn outline">Оставить отзыв</summary>
+            <form class="review-form">
+                <h2>Отзыв о мероприятии</h2>
+                <label for="text">Текст отзыва</label>
+                <textarea id="text" required></textarea>
+                <label>Оценка</label>
+                <div class="rating">
+                    <input type="radio" name="rating" id="r5" value="5"><label for="r5">5</label>
+                    <input type="radio" name="rating" id="r4" value="4" checked><label for="r4">4</label>
+                    <input type="radio" name="rating" id="r3" value="3"><label for="r3">3</label>
+                    <input type="radio" name="rating" id="r2" value="2"><label for="r2">2</label>
+                    <input type="radio" name="rating" id="r1" value="1"><label for="r1">1</label>
+                </div>
+                <button class="btn" type="submit">Отправить отзыв</button>
+            </form>
+        </details>
+    </div>
+    <div class="card">
+        <h2>Коворкинг «Старт»</h2>
+        <div class="type">Тип помещения: коворкинг</div>
+        <span class="badge set">Мероприятие назначено</span>
+        <dl class="info">
+            <div><dt>Дата начала</dt><dd>15.12.2026</dd></div>
+            <div><dt>Оплата</dt><dd>Очное посещение</dd></div>
+            <div><dt>Подана</dt><dd>01.12.2026</dd></div>
+        </dl>
+    </div>
+</main>
+</body>
+</html>

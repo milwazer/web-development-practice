@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Личный кабинет – Конференции.РФ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <a class="logo" href="#">Конференции<span>.РФ</span></a>
+    <input type="checkbox" id="menu-toggle">
+    <label class="burger" for="menu-toggle" aria-label="Меню"><span></span><span></span><span></span></label>
+    <nav>
+        <a href="#">Помещения</a>
+        <a href="zayavki.html">Мои заявки</a>
+        <a href="novaya_zayavka.html">Новая заявка</a>
+        <a href="kabinet.html" class="active">Личный кабинет</a>
+        <a href="vhod.html" class="logout">Выйти</a>
+    </nav>
+</header>
+<main>
+    <h1>Личный кабинет</h1>
+    <div class="card">
+        <div class="profile-head">
+            <div class="avatar">МИ</div>
+            <h2>Мои данные</h2>
+        </div>
+        <dl>
+            <div class="row"><dt>ФИО</dt><dd>Иванова Мария Сергеевна</dd></div>
+            <div class="row"><dt>Логин</dt><dd>mariya2027</dd></div>
+            <div class="row"><dt>Телефон</dt><dd>8(912)345-67-89</dd></div>
+            <div class="row"><dt>Email</dt><dd>mariya@mail.ru</dd></div>
+        </dl>
+    </div>
+    <div class="card">
+        <div class="stat"><h2 class="blue-title">Мои заявки</h2><span>Всего: <b class="total">3</b></span></div>
+        <div class="stat"><span class="badge new">Новая</span><b>1</b></div>
+        <div class="stat"><span class="badge set">Мероприятие назначено</span><b>1</b></div>
+        <div class="stat"><span class="badge done">Завершено</span><b>1</b></div>
+    </div>
+    <div class="buttons">
+        <a class="btn outline" href="zayavki.html">Мои заявки</a>
+        <a class="btn" href="novaya_zayavka.html">Новая заявка</a>
+    </div>
+</main>
+</body>
+</html>

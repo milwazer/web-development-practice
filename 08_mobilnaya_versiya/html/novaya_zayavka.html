@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Новая заявка – Конференции.РФ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <a class="logo" href="#">Конференции<span>.РФ</span></a>
+    <input type="checkbox" id="menu-toggle">
+    <label class="burger" for="menu-toggle" aria-label="Меню"><span></span><span></span><span></span></label>
+    <nav>
+        <a href="#">Помещения</a>
+        <a href="zayavki.html">Мои заявки</a>
+        <a href="novaya_zayavka.html" class="active">Новая заявка</a>
+        <a href="kabinet.html">Личный кабинет</a>
+        <a href="vhod.html" class="logout">Выйти</a>
+    </nav>
+</header>
+<main>
+    <h1>Новая заявка</h1>
+    <form class="card">
+        <label for="room">Помещение</label>
+        <select id="room" name="room_id" required>
+            <option value="1">Аудитория 101 (аудитория)</option>
+            <option value="2" selected>Аудитория 205 (аудитория)</option>
+            <option value="3">Коворкинг «Старт» (коворкинг)</option>
+            <option value="4">Кинозал (кинозал)</option>
+        </select>
+        <label for="start_date">Дата начала</label>
+        <input id="start_date" name="start_date" type="date" value="2027-01-20" required>
+        <label for="payment">Способ оплаты</label>
+        <select id="payment" name="payment_method" class="invalid" required>
+            <option value="" selected>Выберите способ оплаты</option>
+            <option>Очное посещение</option>
+            <option>СБП</option>
+        </select>
+        <div class="error">Способ оплаты: «Очное посещение» или «СБП»</div>
+        <button class="btn" type="submit">Отправить</button>
+    </form>
+</main>
+</body>
+</html>
