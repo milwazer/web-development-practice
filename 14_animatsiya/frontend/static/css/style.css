@@ -594,3 +594,80 @@ h2 {
         transform: none;
     }
 }
+
+/* Микро-анимации */
+/* Кнопки: плавная смена цвета, при нажатии кнопка чуть «вдавливается» */
+button, .button, .nav a {
+    transition: background-color .2s, color .2s, transform .1s;
+}
+
+button:active, .button:active {
+    transform: scale(.96);
+}
+
+/* Формы: рамка поля плавно подсвечивается при вводе */
+.form input, .form select, .form textarea, .filter select, .status-form select {
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.form input:focus, .form select:focus, .form textarea:focus {
+    box-shadow: 0 0 0 3px rgba(31, 78, 121, .15);
+}
+
+/* поле с ошибкой коротко «качается», текст ошибки плавно появляется */
+.form .invalid {
+    animation: shake .3s;
+}
+
+.field-error {
+    animation: fade-in .3s;
+}
+
+@keyframes shake {
+    25% {
+        transform: translateX(-4px);
+    }
+    75% {
+        transform: translateX(4px);
+    }
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+}
+
+/* Сообщения выезжают сверху */
+.message {
+    animation: message-in .3s ease-out;
+}
+
+@keyframes message-in {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+}
+
+/* Карточки заявок: при наведении мыши немного приподнимаются */
+.app-card {
+    transition: transform .2s, box-shadow .2s;
+}
+
+@media (hover: hover) {
+    .app-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, .12);
+    }
+}
+
+/* Форма отзыва плавно раскрывается */
+details[open] .review-form {
+    animation: fade-in .3s;
+}
+
+/* Меню на телефоне плавно выезжает */
+.nav.open {
+    animation: message-in .2s ease-out;
+}

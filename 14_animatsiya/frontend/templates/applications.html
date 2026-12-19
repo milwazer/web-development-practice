@@ -8,7 +8,7 @@
 {% if items %}
 <div class="cards">
     {% for a in items %}
-    <div class="card">
+    <div class="card app-card">
         <div class="card-head">
             <b>{{ a.room_name }}</b>
             <span class="status {{ 'new' if a.status == 'Новая' else 'set' if a.status == 'Мероприятие назначено' else 'done' }}">{{ a.status }}</span>
