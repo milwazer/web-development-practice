@@ -569,17 +569,7 @@ h2 {
 }
 
 /* Анимация переходов между страницами */
-/* Chrome, Edge и Safari плавно сменяют одну страницу другой */
-@view-transition {
-    navigation: auto;
-}
-
-/* шапка при переходе остаётся на месте, меняется только содержимое */
-.header {
-    view-transition-name: header;
-}
-
-/* содержимое новой страницы плавно появляется (работает во всех браузерах) */
+/* шапка остаётся на месте, а содержимое новой страницы плавно появляется */
 .container {
     animation: page-in .3s ease-out;
 }
@@ -670,4 +660,12 @@ details[open] .review-form {
 /* Меню на телефоне плавно выезжает */
 .nav.open {
     animation: message-in .2s ease-out;
+}
+
+/* Если в настройках системы отключена анимация, анимаций на сайте нет */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
 }
