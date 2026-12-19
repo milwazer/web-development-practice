@@ -12,6 +12,7 @@
 <body>
 <header class="header">
     <a class="logo" href="{{ url_for('index') }}">Конференции<span>.РФ</span></a>
+    <button class="burger" type="button" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
     <nav class="nav">
         <a href="{{ url_for('index') }}">Помещения</a>
         {% if session.get('role') == 'admin' %}
@@ -35,5 +36,6 @@
     {% endwith %}
     {% block content %}{% endblock %}
 </main>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
 </body>
 </html>
