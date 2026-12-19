@@ -560,4 +560,10 @@ h2 {
     .no-action {
         display: none;
     }
+
+    /* ссылки, которые трудно нажать пальцем, получают высоту 44px */
+    .logo, .form-page > p a {
+        display: inline-block;
+        padding: 11px 0;
+    }
 }
