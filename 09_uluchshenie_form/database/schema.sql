@@ -25,6 +25,9 @@ CREATE TABLE IF NOT EXISTS applications (
     status VARCHAR(30) NOT NULL DEFAULT 'Новая',
     payment_method VARCHAR(20) NOT NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    -- отзыв о мероприятии (можно оставить только после статуса «Завершено»)
+    review_text TEXT NULL,
+    review_rating TINYINT NULL CHECK (review_rating BETWEEN 1 AND 5),
     FOREIGN KEY (user_id) REFERENCES users(id),
     FOREIGN KEY (room_id) REFERENCES rooms(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

@@ -47,6 +47,22 @@ class RegistrationValidator:
         return errors
 
 
+class ReviewValidator:
+    """Проверка формы отзыва: текст и оценка от 1 до 5."""
+
+    def validate(self, form):
+        errors = {}
+        text = form.get('review_text', '').strip()
+        rating = form.get('review_rating', '')
+        if not text:
+            errors['review_text'] = EMPTY
+        elif len(text) > 1000:
+            errors['review_text'] = 'Отзыв не длиннее 1000 символов'
+        if rating not in ['1', '2', '3', '4', '5']:
+            errors['review_rating'] = 'Поставьте оценку от 1 до 5'
+        return errors
+
+
 class ApplicationValidator:
     """Проверка данных формы заявки."""
 

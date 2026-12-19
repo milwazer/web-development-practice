@@ -8,7 +8,7 @@ from mysql.connector import errorcode
 from config import Config
 from database import Database
 from repositories import UserRepository, RoomRepository, ApplicationRepository
-from validators import RegistrationValidator, ApplicationValidator, EMPTY
+from validators import RegistrationValidator, ApplicationValidator, ReviewValidator, EMPTY
 from security import login_required, role_required, get_csrf_token, check_csrf
 
 app = Flask(__name__, template_folder='../frontend/templates', static_folder='../frontend/static')
@@ -104,7 +104,29 @@ def logout():
 @app.route('/applications')
 @role_required('user')
 def my_applications():
-    return render_template('applications.html', items=applications.get_by_user(session['user_id']))
+    return render_template('applications.html', items=applications.get_by_user(session['user_id']),
+                           review_for=None, errors={}, form={})
+
+
+@app.route('/applications/<int:app_id>/review', methods=['POST'])
+@role_required('user')
+def add_review(app_id):
+    a = applications.get(app_id)
+    if not a or a['user_id'] != session['user_id']:
+        flash('Заявка не найдена', 'error')
+    elif a['status'] != 'Завершено':
+        flash('Отзыв можно оставить только после завершения мероприятия', 'error')
+    elif a['review_text']:
+        flash('Отзыв к этой заявке уже оставлен', 'error')
+    else:
+        errors = ReviewValidator().validate(request.form)
+        if errors:
+            # показываем ошибки прямо в форме отзыва этой заявки
+            return render_template('applications.html', items=applications.get_by_user(session['user_id']),
+                                   review_for=app_id, errors=errors, form=request.form)
+        applications.add_review(app_id, request.form['review_text'].strip(), int(request.form['review_rating']))
+        flash('Спасибо за отзыв!', 'success')
+    return redirect(url_for('my_applications'))
 
 
 @app.route('/applications/new', methods=['GET', 'POST'])

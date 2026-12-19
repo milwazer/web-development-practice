@@ -194,3 +194,36 @@ button:hover,
 .status.done {
     background: #2e9e5b;
 }
+
+/* Отзыв */
+details summary {
+    list-style: none;
+}
+
+details summary::-webkit-details-marker {
+    display: none;
+}
+
+details[open] summary {
+    display: none;
+}
+
+.review-form textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    height: 90px;
+    margin-top: 4px;
+    padding: 8px;
+    border: 1px solid #aaa;
+    font: inherit;
+}
+
+.review {
+    background: #f4f6f9;
+    padding: 10px;
+}
+
+.review p {
+    margin: 6px 0 0;
+}

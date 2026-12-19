@@ -4,19 +4,51 @@
 <h1>Мои заявки</h1>
 <p><a class="button" href="{{ url_for('new_application') }}">Создать заявку</a></p>
 {% if items %}
-<table class="table">
-    <tr><th>Помещение</th><th>Тип</th><th>Дата начала</th><th>Оплата</th><th>Подана</th><th>Статус</th></tr>
+<div class="cards">
     {% for a in items %}
-    <tr>
-        <td>{{ a.room_name }}</td>
-        <td>{{ a.room_type }}</td>
-        <td>{{ a.start_date.strftime('%d.%m.%Y') }}</td>
-        <td>{{ a.payment_method }}</td>
-        <td>{{ a.created_at.strftime('%d.%m.%Y %H:%M') }}</td>
-        <td>{{ a.status }}</td>
-    </tr>
+    <div class="card">
+        <div class="card-head">
+            <b>{{ a.room_name }}</b>
+            <span class="status {{ 'new' if a.status == 'Новая' else 'set' if a.status == 'Мероприятие назначено' else 'done' }}">{{ a.status }}</span>
+        </div>
+        <p>
+            Тип помещения: {{ a.room_type }}<br>
+            Дата начала: {{ a.start_date.strftime('%d.%m.%Y') }}<br>
+            Оплата: {{ a.payment_method }}<br>
+            Подана: {{ a.created_at.strftime('%d.%m.%Y %H:%M') }}
+        </p>
+        {% if a.review_text %}
+        <div class="review">
+            <b>Ваш отзыв – оценка {{ a.review_rating }} из 5</b>
+            <p>{{ a.review_text }}</p>
+        </div>
+        {% elif a.status == 'Завершено' %}
+        <details {% if review_for == a.id %}open{% endif %}>
+            <summary class="button">Оставить отзыв</summary>
+            <form class="form review-form" method="post" action="{{ url_for('add_review', app_id=a.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                {% set err = errors if review_for == a.id else {} %}
+                {% set f = form if review_for == a.id else {} %}
+                <label>Текст отзыва
+                    <textarea name="review_text" required maxlength="1000" {% if err.review_text %}class="invalid"{% endif %}>{{ f.get('review_text', '') }}</textarea>
+                    {% if err.review_text %}<span class="field-error">{{ err.review_text }}</span>{% endif %}
+                </label>
+                <label>Оценка
+                    <select name="review_rating" required {% if err.review_rating %}class="invalid"{% endif %}>
+                        <option value="">— выберите —</option>
+                        {% for r in range(5, 0, -1) %}
+                        <option value="{{ r }}" {% if f.get('review_rating') == r|string %}selected{% endif %}>{{ r }}</option>
+                        {% endfor %}
+                    </select>
+                    {% if err.review_rating %}<span class="field-error">{{ err.review_rating }}</span>{% endif %}
+                </label>
+                <button type="submit">Отправить отзыв</button>
+            </form>
+        </details>
+        {% endif %}
+    </div>
     {% endfor %}
-</table>
+</div>
 {% else %}
 <p>У вас пока нет заявок.</p>
 {% endif %}

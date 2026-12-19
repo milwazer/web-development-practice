@@ -64,5 +64,9 @@ class ApplicationRepository:
             return None
         return self.db.fetch_one('SELECT * FROM applications WHERE id = %s', (app_id,))
 
+    def add_review(self, app_id, text, rating):
+        self.db.execute('UPDATE applications SET review_text = %s, review_rating = %s WHERE id = %s',
+                        (text, rating, app_id))
+
     def set_status(self, app_id, status):
         self.db.execute('UPDATE applications SET status = %s WHERE id = %s', (status, app_id))
