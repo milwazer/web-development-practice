@@ -125,3 +125,15 @@ button:hover,
     background: #e2f5e2;
     color: #060;
 }
+
+/* Ошибки под полями формы */
+.form .invalid {
+    border: 2px solid #d93636;
+}
+
+.field-error {
+    display: block;
+    margin-top: 4px;
+    color: #d93636;
+    font-size: 14px;
+}

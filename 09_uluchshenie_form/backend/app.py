@@ -8,7 +8,7 @@ from mysql.connector import errorcode
 from config import Config
 from database import Database
 from repositories import UserRepository, RoomRepository, ApplicationRepository
-from validators import RegistrationValidator, ApplicationValidator
+from validators import RegistrationValidator, ApplicationValidator, EMPTY
 from security import login_required, role_required, get_csrf_token, check_csrf
 
 app = Flask(__name__, template_folder='../frontend/templates', static_folder='../frontend/static')
@@ -56,9 +56,7 @@ def register():
     if request.method == 'POST':
         errors = RegistrationValidator(users).validate(request.form)
         if errors:
-            for e in errors:
-                flash(e, 'error')
-            return render_template('register.html', form=request.form)
+            return render_template('register.html', form=request.form, errors=errors)
         f = request.form
         try:
             users.create(f['login'].strip(), f['password'], f['full_name'].strip(),
@@ -67,27 +65,33 @@ def register():
             # 1062 — такой логин успели занять между проверкой и записью
             if e.errno != errorcode.ER_DUP_ENTRY:
                 raise
-            flash('Такой логин уже занят', 'error')
-            return render_template('register.html', form=request.form)
+            return render_template('register.html', form=request.form, errors={'login': 'Такой логин уже занят'})
         flash('Регистрация прошла успешно, войдите в систему', 'success')
         return redirect(url_for('login'))
-    return render_template('register.html', form={})
+    return render_template('register.html', form={}, errors={})
 
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
+        errors = {}
+        if not request.form.get('login', '').strip():
+            errors['login'] = EMPTY
+        if not request.form.get('password', ''):
+            errors['password'] = EMPTY
+        if errors:
+            return render_template('login.html', form=request.form, errors=errors)
         user = users.check_login(request.form.get('login', '').strip(), request.form.get('password', ''))
         if not user:
-            flash('Неверный логин или пароль', 'error')
-            return render_template('login.html', form=request.form)
+            # общая ошибка над формой: не говорим, что именно неверно — логин или пароль
+            return render_template('login.html', form=request.form, errors={'form': 'Неверный логин или пароль'})
         session.clear()  # новая сессия после входа
         session.permanent = True
         session['user_id'] = user['id']
         session['full_name'] = user['full_name']
         session['role'] = user['role']
         return redirect(url_for('admin' if user['role'] == 'admin' else 'my_applications'))
-    return render_template('login.html', form={})
+    return render_template('login.html', form={}, errors={})
 
 
 @app.route('/logout', methods=['POST'])
@@ -109,14 +113,13 @@ def new_application():
     if request.method == 'POST':
         errors = ApplicationValidator(rooms).validate(request.form)
         if errors:
-            for e in errors:
-                flash(e, 'error')
-            return render_template('new_application.html', rooms=rooms.get_all(), form=request.form, today=date.today())
+            return render_template('new_application.html', rooms=rooms.get_all(), form=request.form,
+                                   errors=errors, today=date.today())
         f = request.form
         applications.create(session['user_id'], int(f['room_id']), f['start_date'], f['payment_method'].strip())
         flash('Заявка отправлена', 'success')
         return redirect(url_for('my_applications'))
-    return render_template('new_application.html', rooms=rooms.get_all(), form={}, today=date.today())
+    return render_template('new_application.html', rooms=rooms.get_all(), form={}, errors={}, today=date.today())
 
 
 @app.route('/admin')

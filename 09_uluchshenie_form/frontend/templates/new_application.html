@@ -5,15 +5,22 @@
 <form class="form" method="post">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <label>Помещение
-        <select name="room_id" required>
+        <select name="room_id" required {% if errors.room_id %}class="invalid"{% endif %}>
             <option value="">— выберите —</option>
             {% for r in rooms %}
             <option value="{{ r.id }}" {% if form.get('room_id') == r.id|string %}selected{% endif %}>{{ r.name }} ({{ r.type }})</option>
             {% endfor %}
         </select>
+        {% if errors.room_id %}<span class="field-error">{{ errors.room_id }}</span>{% endif %}
     </label>
-    <label>Дата начала <input type="date" name="start_date" required min="{{ today }}" value="{{ form.get('start_date', '') }}"></label>
-    <label>Способ оплаты <input type="text" name="payment_method" required pattern="Очное посещение|СБП" title="Очное посещение или СБП" placeholder="Очное посещение или СБП" value="{{ form.get('payment_method', '') }}"></label>
+    <label>Дата начала
+        <input type="date" name="start_date" required min="{{ today }}" value="{{ form.get('start_date', '') }}" {% if errors.start_date %}class="invalid"{% endif %}>
+        {% if errors.start_date %}<span class="field-error">{{ errors.start_date }}</span>{% endif %}
+    </label>
+    <label>Способ оплаты
+        <input type="text" name="payment_method" required pattern="Очное посещение|СБП" title="Очное посещение или СБП" placeholder="Очное посещение или СБП" value="{{ form.get('payment_method', '') }}" {% if errors.payment_method %}class="invalid"{% endif %}>
+        {% if errors.payment_method %}<span class="field-error">{{ errors.payment_method }}</span>{% endif %}
+    </label>
     <button type="submit">Отправить</button>
 </form>
 {% endblock %}
