@@ -4,11 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}Конференции.РФ{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;700&display=swap">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
 <header class="header">
-    <a class="logo" href="{{ url_for('index') }}">Конференции.РФ</a>
+    <a class="logo" href="{{ url_for('index') }}">Конференции<span>.РФ</span></a>
     <nav class="nav">
         <a href="{{ url_for('index') }}">Помещения</a>
         {% if session.get('role') == 'admin' %}

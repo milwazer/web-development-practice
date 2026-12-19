@@ -1,172 +1,243 @@
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f4f6f9;
-    color: #222;
+/* Стиль портала «Конференции.РФ» по дизайн-концепции из работы № 7 */
+:root {
+    --main: #1F4E79;
+    --dark: #163A5A;
+    --accent: #F28C28;
+    --bg: #F4F6F9;
+    --text: #222222;
+    --muted: #6B7280;
+    --line: #D5DCE5;
+    --new: #8A94A6;
+    --set: #3A9BDC;
+    --done: #2E9E5B;
+    --err: #D93636;
 }
 
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.4 'Open Sans', Arial, sans-serif;
+}
+
+h1, h2, .logo, button, .button {
+    font-family: 'Montserrat', Arial, sans-serif;
+}
+
+h1 {
+    margin: 0 0 20px;
+    font-size: 28px;
+    color: var(--main);
+}
+
+a {
+    color: var(--main);
+}
+
+/* Шапка */
 .header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-    padding: 12px 30px;
-    background: #1f4e79;
+    padding: 0 40px;
+    height: 64px;
+    background: var(--main);
 }
 
 .logo {
     color: #fff;
     font-size: 22px;
-    font-weight: bold;
+    font-weight: 700;
     text-decoration: none;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
 }
 
 .nav a {
     color: #fff;
-    margin-left: 18px;
     text-decoration: none;
 }
 
 .nav a:hover {
-    text-decoration: underline;
-}
-
-.container {
-    max-width: 1000px;
-    margin: 25px auto;
-    padding: 20px 30px;
-    background: #fff;
-}
-
-.table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-.table th,
-.table td {
-    border: 1px solid #ccc;
-    padding: 8px;
-    text-align: left;
-}
-
-.table th {
-    background: #e8eef5;
-}
-
-.form {
-    max-width: 400px;
-}
-
-.form label {
-    display: block;
-    margin-bottom: 12px;
-}
-
-.form input,
-.form select {
-    display: block;
-    width: 100%;
-    box-sizing: border-box;
-    margin-top: 4px;
-    padding: 8px;
-    border: 1px solid #aaa;
-}
-
-button,
-.button {
-    padding: 8px 16px;
-    background: #1f4e79;
-    color: #fff;
-    border: none;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-block;
-}
-
-button:hover,
-.button:hover {
-    background: #163a5a;
+    color: var(--accent);
 }
 
 .logout-form {
-    display: inline;
-    margin-left: 18px;
+    margin: 0;
 }
 
 .logout-form button {
-    padding: 0;
+    padding: 6px 16px;
     background: none;
+    border: 1px solid rgba(255, 255, 255, .7);
     color: #fff;
     font: inherit;
 }
 
 .logout-form button:hover {
-    background: none;
-    text-decoration: underline;
+    background: var(--dark);
 }
 
-.status-form {
-    display: flex;
-    gap: 6px;
+/* Содержимое страницы */
+.container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
 }
 
-.message {
-    padding: 10px;
-    margin-bottom: 10px;
+/* Кнопки */
+button, .button {
+    display: inline-block;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
 }
 
-.message.error {
-    background: #fde2e2;
-    color: #a00;
+button:hover, .button:hover {
+    background: #D9771A;
 }
 
-.message.success {
-    background: #e2f5e2;
-    color: #060;
+/* Формы */
+.form-page {
+    max-width: 440px;
+    margin: 0 auto;
 }
 
-/* Ошибки под полями формы */
+.form {
+    padding: 28px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+}
+
+.form label {
+    display: block;
+    margin-bottom: 16px;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.form input, .form select, .form textarea {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 11px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font: 16px 'Open Sans', Arial, sans-serif;
+    background: #fff;
+}
+
+.form input:focus, .form select:focus, .form textarea:focus {
+    outline: none;
+    border-color: var(--main);
+}
+
+.form button {
+    width: 100%;
+}
+
 .form .invalid {
-    border: 2px solid #d93636;
+    border: 2px solid var(--err);
 }
 
 .field-error {
     display: block;
     margin-top: 4px;
-    color: #d93636;
+    color: var(--err);
     font-size: 14px;
+    font-weight: 400;
 }
 
-/* Фильтр и карточки заявок */
-.filter {
+.hint {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 400;
+}
+
+/* Сообщения */
+.message {
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+}
+
+.message.error {
+    background: #FBE3E3;
+    color: var(--err);
+}
+
+.message.success {
+    background: #E1F3E8;
+    color: var(--done);
+}
+
+/* Таблицы */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+.table th, .table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+}
+
+.table th {
+    background: var(--main);
+    color: #fff;
+}
+
+/* Карточки заявок */
+.page-head {
     display: flex;
-    align-items: flex-end;
-    gap: 10px;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
     margin-bottom: 20px;
 }
 
-.filter select {
-    display: block;
-    margin-top: 4px;
-    padding: 8px;
+.page-head h1 {
+    margin: 0;
 }
 
 .cards {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
 }
 
 .card {
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    padding: 14px;
+    padding: 20px;
     background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
 }
 
 .card p {
-    margin: 10px 0;
+    margin: 12px 0;
 }
 
 .card-head {
@@ -174,25 +245,27 @@ button:hover,
     justify-content: space-between;
     align-items: center;
     gap: 8px;
+    font-family: 'Montserrat', Arial, sans-serif;
 }
 
 .status {
-    padding: 2px 10px;
-    border-radius: 10px;
+    padding: 4px 12px;
+    border-radius: 12px;
     color: #fff;
-    font-size: 14px;
+    font: 700 13px 'Open Sans', Arial, sans-serif;
+    white-space: nowrap;
 }
 
 .status.new {
-    background: #8a94a6;
+    background: var(--new);
 }
 
 .status.set {
-    background: #3a9bdc;
+    background: var(--set);
 }
 
 .status.done {
-    background: #2e9e5b;
+    background: var(--done);
 }
 
 /* Отзыв */
@@ -208,22 +281,53 @@ details[open] summary {
     display: none;
 }
 
+.review-form {
+    padding: 0;
+    box-shadow: none;
+}
+
 .review-form textarea {
-    display: block;
-    width: 100%;
-    box-sizing: border-box;
     height: 90px;
-    margin-top: 4px;
-    padding: 8px;
-    border: 1px solid #aaa;
-    font: inherit;
 }
 
 .review {
-    background: #f4f6f9;
-    padding: 10px;
+    padding: 12px;
+    background: var(--bg);
+    border-radius: 8px;
 }
 
 .review p {
     margin: 6px 0 0;
+}
+
+/* Панель администратора */
+.filter {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.filter label {
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.filter select, .status-form select {
+    display: block;
+    margin-top: 6px;
+    padding: 11px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font: 16px 'Open Sans', Arial, sans-serif;
+    background: #fff;
+}
+
+.status-form {
+    display: flex;
+    gap: 8px;
+}
+
+.status-form select {
+    margin: 0;
 }
