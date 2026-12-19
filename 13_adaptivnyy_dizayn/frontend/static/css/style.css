@@ -234,6 +234,8 @@ button:hover, .button:hover {
     background: #fff;
     border-radius: 12px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+    /* длинный email или слово без пробелов переносится, а не вылезает за карточку */
+    overflow-wrap: anywhere;
 }
 
 .card p {
@@ -547,5 +549,15 @@ h2 {
 
     .admin-table .status-form {
         margin-top: 8px;
+    }
+
+    /* в карточке отзыв занимает всю ширину */
+    .admin-review {
+        max-width: none;
+    }
+
+    /* у завершённой заявки действий нет – прочерк в карточке не нужен */
+    .no-action {
+        display: none;
     }
 }

@@ -39,7 +39,7 @@
                 <button type="submit">{{ 'Назначить мероприятие' if a.status == 'Новая' else 'Завершить' }}</button>
             </form>
             {% else %}
-            —
+            <span class="no-action">—</span>
             {% endif %}
         </td>
     </tr>
