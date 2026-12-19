@@ -567,3 +567,30 @@ h2 {
         padding: 11px 0;
     }
 }
+
+/* Анимация переходов между страницами */
+/* Chrome, Edge и Safari плавно сменяют одну страницу другой */
+@view-transition {
+    navigation: auto;
+}
+
+/* шапка при переходе остаётся на месте, меняется только содержимое */
+.header {
+    view-transition-name: header;
+}
+
+/* содержимое новой страницы плавно появляется (работает во всех браузерах) */
+.container {
+    animation: page-in .3s ease-out;
+}
+
+@keyframes page-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
