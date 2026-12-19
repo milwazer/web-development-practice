@@ -351,6 +351,30 @@ details[open] summary {
     padding: 8px 16px;
 }
 
+/* Личный кабинет */
+h2 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    color: var(--main);
+}
+
+.count-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.count-list li {
+    margin-bottom: 10px;
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
 /* Кнопка меню видна только на телефоне */
 .burger {
     display: none;
@@ -458,7 +482,8 @@ details[open] summary {
         align-items: stretch;
     }
 
-    .page-head .button {
+    .page-head .button, .links .button {
+        flex: 1;
         text-align: center;
     }
 

@@ -20,6 +20,9 @@ class UserRepository:
             return user
         return None
 
+    def get(self, user_id):
+        return self.db.fetch_one('SELECT login, full_name, phone, email FROM users WHERE id = %s', (user_id,))
+
 
 class RoomRepository:
     def __init__(self, db):

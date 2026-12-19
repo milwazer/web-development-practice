@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Личный кабинет{% endblock %}
+{% block content %}
+<h1>Личный кабинет</h1>
+<div class="cards">
+    <div class="card">
+        <h2>Мои данные</h2>
+        <p>
+            ФИО: {{ user.full_name }}<br>
+            Логин: {{ user.login }}<br>
+            Телефон: {{ user.phone }}<br>
+            Email: {{ user.email }}
+        </p>
+    </div>
+    <div class="card">
+        <h2>Мои заявки</h2>
+        <p>Всего заявок: <b>{{ total }}</b></p>
+        <ul class="count-list">
+            <li><span class="status new">Новая</span> {{ counts['Новая'] }}</li>
+            <li><span class="status set">Мероприятие назначено</span> {{ counts['Мероприятие назначено'] }}</li>
+            <li><span class="status done">Завершено</span> {{ counts['Завершено'] }}</li>
+        </ul>
+    </div>
+</div>
+<p class="links">
+    <a class="button" href="{{ url_for('my_applications') }}">Мои заявки</a>
+    <a class="button" href="{{ url_for('new_application') }}">Новая заявка</a>
+</p>
+{% endblock %}

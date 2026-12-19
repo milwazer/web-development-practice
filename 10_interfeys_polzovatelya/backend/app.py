@@ -108,6 +108,16 @@ def my_applications():
                            review_for=None, errors={}, form={})
 
 
+@app.route('/profile')
+@role_required('user')
+def profile():
+    items = applications.get_by_user(session['user_id'])
+    counts = {s: 0 for s in applications.STATUSES}
+    for a in items:
+        counts[a['status']] += 1
+    return render_template('profile.html', user=users.get(session['user_id']), total=len(items), counts=counts)
+
+
 @app.route('/applications/<int:app_id>/review', methods=['POST'])
 @role_required('user')
 def add_review(app_id):
