@@ -36,6 +36,16 @@ def forbidden(e):
     return render_template('error.html', code=403, text='Доступ запрещён.'), 403
 
 
+@app.errorhandler(404)
+def not_found(e):
+    return render_template('error.html', code=404, text='Страница не найдена.'), 404
+
+
+@app.errorhandler(405)
+def not_allowed(e):
+    return render_template('error.html', code=405, text='Так открыть эту страницу нельзя.'), 405
+
+
 @app.errorhandler(mysql.connector.Error)
 def database_error(e):
     # Ошибку пишем в журнал сервера, а пользователю показываем понятную страницу
