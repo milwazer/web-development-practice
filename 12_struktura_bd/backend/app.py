@@ -112,7 +112,7 @@ def my_applications():
 @role_required('user')
 def profile():
     items = applications.get_by_user(session['user_id'])
-    counts = {s: 0 for s in applications.STATUSES}
+    counts = {s: 0 for s in applications.statuses()}
     for a in items:
         counts[a['status']] += 1
     return render_template('profile.html', user=users.get(session['user_id']), total=len(items), counts=counts)
@@ -201,10 +201,10 @@ def delete_application(app_id):
 @role_required('admin')
 def admin():
     status = request.args.get('status', '')
-    if status not in applications.STATUSES:
+    if status not in applications.statuses():
         status = ''  # неизвестный статус — показываем все заявки
-    return render_template('admin.html', items=applications.get_all(status), statuses=applications.STATUSES,
-                           current=status, next_status=applications.NEXT_STATUS)
+    return render_template('admin.html', items=applications.get_all(status), statuses=applications.statuses(),
+                           current=status, next_status=applications.next_status())
 
 
 @app.route('/admin/status/<int:app_id>', methods=['POST'])
@@ -213,7 +213,7 @@ def change_status(app_id):
     a = applications.get(app_id)
     if not a:
         flash('Заявка не найдена', 'error')
-    elif request.form.get('status') != applications.NEXT_STATUS.get(a['status']):
+    elif request.form.get('status') != applications.next_status().get(a['status']):
         # пропустить статус или вернуть назад нельзя
         flash('Статус меняется только по порядку: новая → назначено → завершено', 'error')
     else:

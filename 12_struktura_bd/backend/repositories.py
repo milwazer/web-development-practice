@@ -36,12 +36,24 @@ class RoomRepository:
 
 
 class ApplicationRepository:
-    STATUSES = ['Новая', 'Мероприятие назначено', 'Завершено']
-    # статус меняется только по порядку: новая → назначено → завершено
-    NEXT_STATUS = {'Новая': 'Мероприятие назначено', 'Мероприятие назначено': 'Завершено'}
+    # статус и отзыв лежат в отдельных таблицах, в запросах они подтягиваются под старыми именами полей
+    SELECT = ('SELECT a.*, s.name AS status, rv.rating AS review_rating, rv.text AS review_text, '
+              'r.name AS room_name, r.type AS room_type, u.full_name, u.phone FROM applications a '
+              'JOIN statuses s ON s.id = a.status_id JOIN rooms r ON r.id = a.room_id '
+              'JOIN users u ON u.id = a.user_id LEFT JOIN reviews rv ON rv.application_id = a.id ')
+    ORDER = ' ORDER BY a.created_at DESC, a.id DESC'
 
     def __init__(self, db):
         self.db = db
+
+    def statuses(self):
+        """Список статусов из справочника по порядку id."""
+        return [row['name'] for row in self.db.fetch_all('SELECT name FROM statuses ORDER BY id')]
+
+    def next_status(self):
+        """Статус меняется только по порядку: новая → назначено → завершено."""
+        names = self.statuses()
+        return dict(zip(names, names[1:]))
 
     def create(self, user_id, room_id, start_date, payment_method):
         self.db.execute(
@@ -50,24 +62,18 @@ class ApplicationRepository:
         )
 
     def get_by_user(self, user_id):
-        return self.db.fetch_all(
-            'SELECT a.*, r.name AS room_name, r.type AS room_type FROM applications a '
-            'JOIN rooms r ON r.id = a.room_id WHERE a.user_id = %s ORDER BY a.created_at DESC, a.id DESC',
-            (user_id,),
-        )
+        return self.db.fetch_all(self.SELECT + 'WHERE a.user_id = %s' + self.ORDER, (user_id,))
 
     def get_all(self, status=None):
         """Все заявки; если передан статус — только заявки с этим статусом."""
-        sql = ('SELECT a.*, r.name AS room_name, r.type AS room_type, u.full_name, u.phone FROM applications a '
-               'JOIN rooms r ON r.id = a.room_id JOIN users u ON u.id = a.user_id')
         if status:
-            return self.db.fetch_all(sql + ' WHERE a.status = %s ORDER BY a.created_at DESC, a.id DESC', (status,))
-        return self.db.fetch_all(sql + ' ORDER BY a.created_at DESC, a.id DESC')
+            return self.db.fetch_all(self.SELECT + 'WHERE s.name = %s' + self.ORDER, (status,))
+        return self.db.fetch_all(self.SELECT + self.ORDER)
 
     def get(self, app_id):
         if app_id > 2147483647:  # больше максимального INT в MySQL — такой заявки быть не может
             return None
-        return self.db.fetch_one('SELECT * FROM applications WHERE id = %s', (app_id,))
+        return self.db.fetch_one(self.SELECT + 'WHERE a.id = %s', (app_id,))
 
     def update(self, app_id, room_id, start_date, payment_method):
         self.db.execute('UPDATE applications SET room_id = %s, start_date = %s, payment_method = %s WHERE id = %s',
@@ -77,8 +83,9 @@ class ApplicationRepository:
         self.db.execute('DELETE FROM applications WHERE id = %s', (app_id,))
 
     def add_review(self, app_id, text, rating):
-        self.db.execute('UPDATE applications SET review_text = %s, review_rating = %s WHERE id = %s',
-                        (text, rating, app_id))
+        self.db.execute('INSERT INTO reviews (application_id, rating, text) VALUES (%s, %s, %s)',
+                        (app_id, rating, text))
 
     def set_status(self, app_id, status):
-        self.db.execute('UPDATE applications SET status = %s WHERE id = %s', (status, app_id))
+        self.db.execute('UPDATE applications SET status_id = (SELECT id FROM statuses WHERE name = %s) WHERE id = %s',
+                        (status, app_id))
