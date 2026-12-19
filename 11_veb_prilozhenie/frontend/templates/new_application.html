@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Новая заявка{% endblock %}
+{% block content %}
+<div class="form-page">
+<h1>Новая заявка</h1>
+<form class="form" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Помещение
+        <select name="room_id" required {% if errors.room_id %}class="invalid"{% endif %}>
+            <option value="">— выберите —</option>
+            {% for r in rooms %}
+            <option value="{{ r.id }}" {% if form.get('room_id') == r.id|string %}selected{% endif %}>{{ r.name }} ({{ r.type }})</option>
+            {% endfor %}
+        </select>
+        {% if errors.room_id %}<span class="field-error">{{ errors.room_id }}</span>{% endif %}
+    </label>
+    <label>Дата начала
+        <input type="date" name="start_date" required min="{{ today }}" value="{{ form.get('start_date', '') }}" {% if errors.start_date %}class="invalid"{% endif %}>
+        {% if errors.start_date %}<span class="field-error">{{ errors.start_date }}</span>{% endif %}
+    </label>
+    <label>Способ оплаты
+        <select name="payment_method" required {% if errors.payment_method %}class="invalid"{% endif %}>
+            <option value="">— выберите —</option>
+            {% for p in payment_methods %}
+            <option {% if form.get('payment_method') == p %}selected{% endif %}>{{ p }}</option>
+            {% endfor %}
+        </select>
+        {% if errors.payment_method %}<span class="field-error">{{ errors.payment_method }}</span>{% endif %}
+    </label>
+    <button type="submit">Отправить</button>
+</form>
+</div>
+{% endblock %}
