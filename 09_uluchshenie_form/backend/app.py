@@ -1,0 +1,143 @@
+import os
+from datetime import date
+
+import mysql.connector
+from flask import Flask, render_template, request, redirect, url_for, session, flash
+from mysql.connector import errorcode
+
+from config import Config
+from database import Database
+from repositories import UserRepository, RoomRepository, ApplicationRepository
+from validators import RegistrationValidator, ApplicationValidator
+from security import login_required, role_required, get_csrf_token, check_csrf
+
+app = Flask(__name__, template_folder='../frontend/templates', static_folder='../frontend/static')
+app.config.from_object(Config)
+app.jinja_env.globals['csrf_token'] = get_csrf_token
+
+db = Database(Config)
+users = UserRepository(db)
+rooms = RoomRepository(db)
+applications = ApplicationRepository(db)
+
+
+@app.before_request
+def before_request():
+    check_csrf()
+
+
+@app.errorhandler(400)
+def bad_request(e):
+    return render_template('error.html', code=400, text='Неверный запрос. Обновите страницу и попробуйте ещё раз.'), 400
+
+
+@app.errorhandler(403)
+def forbidden(e):
+    return render_template('error.html', code=403, text='Доступ запрещён.'), 403
+
+
+@app.errorhandler(mysql.connector.Error)
+def database_error(e):
+    # Ошибку пишем в журнал сервера, а пользователю показываем понятную страницу
+    app.logger.error('Ошибка БД: %s', e)
+    if e.errno == errorcode.CR_CONN_HOST_ERROR:
+        return render_template('error.html', code=503,
+                               text='База данных временно недоступна. Попробуйте позже.'), 503
+    return render_template('error.html', code=500, text='Ошибка при работе с базой данных.'), 500
+
+
+@app.route('/')
+def index():
+    return render_template('index.html', rooms=rooms.get_all())
+
+
+@app.route('/register', methods=['GET', 'POST'])
+def register():
+    if request.method == 'POST':
+        errors = RegistrationValidator(users).validate(request.form)
+        if errors:
+            for e in errors:
+                flash(e, 'error')
+            return render_template('register.html', form=request.form)
+        f = request.form
+        try:
+            users.create(f['login'].strip(), f['password'], f['full_name'].strip(),
+                         f['email'].strip(), f['phone'].strip())
+        except mysql.connector.IntegrityError as e:
+            # 1062 — такой логин успели занять между проверкой и записью
+            if e.errno != errorcode.ER_DUP_ENTRY:
+                raise
+            flash('Такой логин уже занят', 'error')
+            return render_template('register.html', form=request.form)
+        flash('Регистрация прошла успешно, войдите в систему', 'success')
+        return redirect(url_for('login'))
+    return render_template('register.html', form={})
+
+
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    if request.method == 'POST':
+        user = users.check_login(request.form.get('login', '').strip(), request.form.get('password', ''))
+        if not user:
+            flash('Неверный логин или пароль', 'error')
+            return render_template('login.html', form=request.form)
+        session.clear()  # новая сессия после входа
+        session.permanent = True
+        session['user_id'] = user['id']
+        session['full_name'] = user['full_name']
+        session['role'] = user['role']
+        return redirect(url_for('admin' if user['role'] == 'admin' else 'my_applications'))
+    return render_template('login.html', form={})
+
+
+@app.route('/logout', methods=['POST'])
+@login_required
+def logout():
+    session.clear()
+    return redirect(url_for('index'))
+
+
+@app.route('/applications')
+@role_required('user')
+def my_applications():
+    return render_template('applications.html', items=applications.get_by_user(session['user_id']))
+
+
+@app.route('/applications/new', methods=['GET', 'POST'])
+@role_required('user')
+def new_application():
+    if request.method == 'POST':
+        errors = ApplicationValidator(rooms).validate(request.form)
+        if errors:
+            for e in errors:
+                flash(e, 'error')
+            return render_template('new_application.html', rooms=rooms.get_all(), form=request.form, today=date.today())
+        f = request.form
+        applications.create(session['user_id'], int(f['room_id']), f['start_date'], f['payment_method'].strip())
+        flash('Заявка отправлена', 'success')
+        return redirect(url_for('my_applications'))
+    return render_template('new_application.html', rooms=rooms.get_all(), form={}, today=date.today())
+
+
+@app.route('/admin')
+@role_required('admin')
+def admin():
+    return render_template('admin.html', items=applications.get_all(), statuses=applications.STATUSES)
+
+
+@app.route('/admin/status/<int:app_id>', methods=['POST'])
+@role_required('admin')
+def change_status(app_id):
+    status = request.form.get('status')
+    if not applications.get(app_id):
+        flash('Заявка не найдена', 'error')
+    elif status in applications.STATUSES:
+        applications.set_status(app_id, status)
+        flash('Статус заявки изменён', 'success')
+    else:
+        flash('Неверный статус', 'error')
+    return redirect(url_for('admin'))
+
+
+if __name__ == '__main__':
+    app.run(debug=os.environ.get('FLASK_DEBUG') == '1')

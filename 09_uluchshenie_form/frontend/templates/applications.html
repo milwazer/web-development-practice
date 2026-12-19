@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Мои заявки{% endblock %}
+{% block content %}
+<h1>Мои заявки</h1>
+<p><a class="button" href="{{ url_for('new_application') }}">Создать заявку</a></p>
+{% if items %}
+<table class="table">
+    <tr><th>Помещение</th><th>Тип</th><th>Дата начала</th><th>Оплата</th><th>Подана</th><th>Статус</th></tr>
+    {% for a in items %}
+    <tr>
+        <td>{{ a.room_name }}</td>
+        <td>{{ a.room_type }}</td>
+        <td>{{ a.start_date.strftime('%d.%m.%Y') }}</td>
+        <td>{{ a.payment_method }}</td>
+        <td>{{ a.created_at.strftime('%d.%m.%Y %H:%M') }}</td>
+        <td>{{ a.status }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>У вас пока нет заявок.</p>
+{% endif %}
+{% endblock %}

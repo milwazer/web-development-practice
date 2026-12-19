@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Помещения для мероприятий</h1>
+<p>На портале можно забронировать помещение для конференции или другого мероприятия.</p>
+<table class="table">
+    <tr><th>Помещение</th><th>Тип</th></tr>
+    {% for r in rooms %}
+    <tr>
+        <td>{{ r.name }}</td>
+        <td>{{ r.type }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

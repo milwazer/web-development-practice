@@ -1,0 +1,66 @@
+from werkzeug.security import generate_password_hash, check_password_hash
+
+
+class UserRepository:
+    def __init__(self, db):
+        self.db = db
+
+    def login_exists(self, login):
+        return self.db.fetch_one('SELECT id FROM users WHERE login = %s', (login,)) is not None
+
+    def create(self, login, password, full_name, email, phone):
+        self.db.execute(
+            'INSERT INTO users (login, password_hash, full_name, email, phone) VALUES (%s, %s, %s, %s, %s)',
+            (login, generate_password_hash(password), full_name, email, phone),
+        )
+
+    def check_login(self, login, password):
+        user = self.db.fetch_one('SELECT * FROM users WHERE login = %s', (login,))
+        if user and check_password_hash(user['password_hash'], password):
+            return user
+        return None
+
+
+class RoomRepository:
+    def __init__(self, db):
+        self.db = db
+
+    def get_all(self):
+        return self.db.fetch_all('SELECT * FROM rooms ORDER BY name')
+
+    def get(self, room_id):
+        return self.db.fetch_one('SELECT * FROM rooms WHERE id = %s', (room_id,))
+
+
+class ApplicationRepository:
+    STATUSES = ['Новая', 'Мероприятие назначено', 'Завершено']
+
+    def __init__(self, db):
+        self.db = db
+
+    def create(self, user_id, room_id, start_date, payment_method):
+        self.db.execute(
+            'INSERT INTO applications (user_id, room_id, start_date, payment_method) VALUES (%s, %s, %s, %s)',
+            (user_id, room_id, start_date, payment_method),
+        )
+
+    def get_by_user(self, user_id):
+        return self.db.fetch_all(
+            'SELECT a.*, r.name AS room_name, r.type AS room_type FROM applications a '
+            'JOIN rooms r ON r.id = a.room_id WHERE a.user_id = %s ORDER BY a.created_at DESC',
+            (user_id,),
+        )
+
+    def get_all(self):
+        return self.db.fetch_all(
+            'SELECT a.*, r.name AS room_name, u.full_name, u.phone FROM applications a '
+            'JOIN rooms r ON r.id = a.room_id JOIN users u ON u.id = a.user_id ORDER BY a.created_at DESC'
+        )
+
+    def get(self, app_id):
+        if app_id > 2147483647:  # больше максимального INT в MySQL — такой заявки быть не может
+            return None
+        return self.db.fetch_one('SELECT * FROM applications WHERE id = %s', (app_id,))
+
+    def set_status(self, app_id, status):
+        self.db.execute('UPDATE applications SET status = %s WHERE id = %s', (status, app_id))

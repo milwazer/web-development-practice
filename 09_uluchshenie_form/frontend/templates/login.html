@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Вход{% endblock %}
+{% block content %}
+<h1>Вход</h1>
+<form class="form" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Логин <input type="text" name="login" required maxlength="50" value="{{ form.get('login', '') }}"></label>
+    <label>Пароль <input type="password" name="password" required maxlength="100"></label>
+    <button type="submit">Войти</button>
+</form>
+<p>Еще не зарегистрированы? <a href="{{ url_for('register') }}">Регистрация</a></p>
+{% endblock %}
