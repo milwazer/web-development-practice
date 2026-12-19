@@ -126,7 +126,11 @@ def new_application():
 @app.route('/admin')
 @role_required('admin')
 def admin():
-    return render_template('admin.html', items=applications.get_all(), statuses=applications.STATUSES)
+    status = request.args.get('status', '')
+    if status not in applications.STATUSES:
+        status = ''  # неизвестный статус — показываем все заявки
+    return render_template('admin.html', items=applications.get_all(status), statuses=applications.STATUSES,
+                           current=status)
 
 
 @app.route('/admin/status/<int:app_id>', methods=['POST'])

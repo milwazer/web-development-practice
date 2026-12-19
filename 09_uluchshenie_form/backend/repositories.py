@@ -51,11 +51,13 @@ class ApplicationRepository:
             (user_id,),
         )
 
-    def get_all(self):
-        return self.db.fetch_all(
-            'SELECT a.*, r.name AS room_name, u.full_name, u.phone FROM applications a '
-            'JOIN rooms r ON r.id = a.room_id JOIN users u ON u.id = a.user_id ORDER BY a.created_at DESC'
-        )
+    def get_all(self, status=None):
+        """Все заявки; если передан статус — только заявки с этим статусом."""
+        sql = ('SELECT a.*, r.name AS room_name, r.type AS room_type, u.full_name, u.phone FROM applications a '
+               'JOIN rooms r ON r.id = a.room_id JOIN users u ON u.id = a.user_id')
+        if status:
+            return self.db.fetch_all(sql + ' WHERE a.status = %s ORDER BY a.created_at DESC', (status,))
+        return self.db.fetch_all(sql + ' ORDER BY a.created_at DESC')
 
     def get(self, app_id):
         if app_id > 2147483647:  # больше максимального INT в MySQL — такой заявки быть не может
