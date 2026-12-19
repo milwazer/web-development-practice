@@ -26,7 +26,11 @@
         <td data-label="Дата начала">{{ a.start_date.strftime('%d.%m.%Y') }}</td>
         <td data-label="Оплата">{{ a.payment_method }}</td>
         <td data-label="Подана">{{ a.created_at.strftime('%d.%m.%Y %H:%M') }}</td>
-        <td data-label="Статус"><span class="status {{ 'new' if a.status == 'Новая' else 'set' if a.status == 'Мероприятие назначено' else 'done' }}">{{ a.status }}</span></td>
+        <td data-label="Статус"><span class="status {{ 'new' if a.status == 'Новая' else 'set' if a.status == 'Мероприятие назначено' else 'done' }}">{{ a.status }}</span>
+            {% if a.review_text %}
+            <div class="admin-review"><b>Отзыв: {{ a.review_rating }} из 5</b><br>{{ a.review_text }}</div>
+            {% endif %}
+        </td>
         <td>
             {% if a.status in next_status %}
             <form class="status-form" method="post" action="{{ url_for('change_status', app_id=a.id) }}">

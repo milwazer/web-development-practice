@@ -357,6 +357,14 @@ details[open] summary {
     padding: 8px 16px;
 }
 
+.admin-review {
+    max-width: 220px;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 14px;
+    overflow-wrap: break-word;
+}
+
 /* Личный кабинет */
 h2 {
     margin: 0 0 8px;
