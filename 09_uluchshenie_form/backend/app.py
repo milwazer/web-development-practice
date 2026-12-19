@@ -114,12 +114,13 @@ def new_application():
         errors = ApplicationValidator(rooms).validate(request.form)
         if errors:
             return render_template('new_application.html', rooms=rooms.get_all(), form=request.form,
-                                   errors=errors, today=date.today())
+                                   errors=errors, today=date.today(), payment_methods=ApplicationValidator.PAYMENT_METHODS)
         f = request.form
         applications.create(session['user_id'], int(f['room_id']), f['start_date'], f['payment_method'].strip())
         flash('Заявка отправлена', 'success')
         return redirect(url_for('my_applications'))
-    return render_template('new_application.html', rooms=rooms.get_all(), form={}, errors={}, today=date.today())
+    return render_template('new_application.html', rooms=rooms.get_all(), form={}, errors={}, today=date.today(),
+                           payment_methods=ApplicationValidator.PAYMENT_METHODS)
 
 
 @app.route('/admin')
