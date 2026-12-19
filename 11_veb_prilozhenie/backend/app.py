@@ -155,6 +155,48 @@ def new_application():
                            payment_methods=ApplicationValidator.PAYMENT_METHODS)
 
 
+def get_new_application(app_id):
+    """Заявка текущего пользователя, которую ещё можно изменить или удалить (статус «Новая»)."""
+    a = applications.get(app_id)
+    if not a or a['user_id'] != session['user_id']:
+        flash('Заявка не найдена', 'error')
+        return None
+    if a['status'] != 'Новая':
+        flash('Изменить или удалить можно только новую заявку', 'error')
+        return None
+    return a
+
+
+@app.route('/applications/<int:app_id>/edit', methods=['GET', 'POST'])
+@role_required('user')
+def edit_application(app_id):
+    a = get_new_application(app_id)
+    if not a:
+        return redirect(url_for('my_applications'))
+    if request.method == 'POST':
+        errors = ApplicationValidator(rooms).validate(request.form)
+        if errors:
+            return render_template('new_application.html', rooms=rooms.get_all(), form=request.form, errors=errors,
+                                   today=date.today(), payment_methods=ApplicationValidator.PAYMENT_METHODS, edit=True)
+        f = request.form
+        applications.update(app_id, int(f['room_id']), f['start_date'], f['payment_method'].strip())
+        flash('Заявка изменена', 'success')
+        return redirect(url_for('my_applications'))
+    form = {'room_id': str(a['room_id']), 'start_date': a['start_date'].isoformat(),
+            'payment_method': a['payment_method']}
+    return render_template('new_application.html', rooms=rooms.get_all(), form=form, errors={}, today=date.today(),
+                           payment_methods=ApplicationValidator.PAYMENT_METHODS, edit=True)
+
+
+@app.route('/applications/<int:app_id>/delete', methods=['POST'])
+@role_required('user')
+def delete_application(app_id):
+    if get_new_application(app_id):
+        applications.delete(app_id)
+        flash('Заявка удалена', 'success')
+    return redirect(url_for('my_applications'))
+
+
 @app.route('/admin')
 @role_required('admin')
 def admin():

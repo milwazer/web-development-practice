@@ -1,8 +1,8 @@
 {% extends 'base.html' %}
-{% block title %}Новая заявка{% endblock %}
+{% block title %}{{ 'Изменение заявки' if edit else 'Новая заявка' }}{% endblock %}
 {% block content %}
 <div class="form-page">
-<h1>Новая заявка</h1>
+<h1>{{ 'Изменение заявки' if edit else 'Новая заявка' }}</h1>
 <form class="form" method="post">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <label>Помещение
@@ -27,7 +27,7 @@
         </select>
         {% if errors.payment_method %}<span class="field-error">{{ errors.payment_method }}</span>{% endif %}
     </label>
-    <button type="submit">Отправить</button>
+    <button type="submit">{{ 'Сохранить' if edit else 'Отправить' }}</button>
 </form>
 </div>
 {% endblock %}
