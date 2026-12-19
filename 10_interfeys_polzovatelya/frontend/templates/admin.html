@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Панель администратора{% endblock %}
+{% block content %}
+<h1>Панель администратора</h1>
+<form class="filter" method="get">
+    <label>Фильтр по статусу
+        <select name="status">
+            <option value="">Все заявки</option>
+            {% for s in statuses %}
+            <option {% if s == current %}selected{% endif %}>{{ s }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <button type="submit">Показать</button>
+</form>
+<div class="cards">
+    {% for a in items %}
+    <div class="card">
+        <div class="card-head">
+            <b>Заявка № {{ a.id }}</b>
+            <span class="status {{ 'new' if a.status == 'Новая' else 'set' if a.status == 'Мероприятие назначено' else 'done' }}">{{ a.status }}</span>
+        </div>
+        <p><b>{{ a.full_name }}</b><br>{{ a.phone }}</p>
+        <p>
+            Помещение: {{ a.room_name }} ({{ a.room_type }})<br>
+            Дата начала: {{ a.start_date.strftime('%d.%m.%Y') }}<br>
+            Оплата: {{ a.payment_method }}<br>
+            Подана: {{ a.created_at.strftime('%d.%m.%Y %H:%M') }}
+        </p>
+        <form class="status-form" method="post" action="{{ url_for('change_status', app_id=a.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <select name="status">
+                {% for s in statuses %}
+                <option {% if s == a.status %}selected{% endif %}>{{ s }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit">Сохранить</button>
+        </form>
+    </div>
+    {% else %}
+    <p>Заявок нет</p>
+    {% endfor %}
+</div>
+{% endblock %}
