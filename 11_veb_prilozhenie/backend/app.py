@@ -204,20 +204,21 @@ def admin():
     if status not in applications.STATUSES:
         status = ''  # неизвестный статус — показываем все заявки
     return render_template('admin.html', items=applications.get_all(status), statuses=applications.STATUSES,
-                           current=status)
+                           current=status, next_status=applications.NEXT_STATUS)
 
 
 @app.route('/admin/status/<int:app_id>', methods=['POST'])
 @role_required('admin')
 def change_status(app_id):
-    status = request.form.get('status')
-    if not applications.get(app_id):
+    a = applications.get(app_id)
+    if not a:
         flash('Заявка не найдена', 'error')
-    elif status in applications.STATUSES:
-        applications.set_status(app_id, status)
-        flash('Статус заявки изменён', 'success')
+    elif request.form.get('status') != applications.NEXT_STATUS.get(a['status']):
+        # пропустить статус или вернуть назад нельзя
+        flash('Статус меняется только по порядку: новая → назначено → завершено', 'error')
     else:
-        flash('Неверный статус', 'error')
+        applications.set_status(app_id, request.form['status'])
+        flash('Статус заявки изменён на «%s»' % request.form['status'], 'success')
     return redirect(url_for('admin'))
 
 

@@ -16,7 +16,7 @@
 <table class="table admin-table">
     <tr>
         <th>№</th><th>Пользователь</th><th>Помещение</th><th>Дата начала</th>
-        <th>Оплата</th><th>Подана</th><th>Статус</th><th>Сменить статус</th>
+        <th>Оплата</th><th>Подана</th><th>Статус</th><th>Действие</th>
     </tr>
     {% for a in items %}
     <tr>
@@ -28,15 +28,15 @@
         <td data-label="Подана">{{ a.created_at.strftime('%d.%m.%Y %H:%M') }}</td>
         <td data-label="Статус"><span class="status {{ 'new' if a.status == 'Новая' else 'set' if a.status == 'Мероприятие назначено' else 'done' }}">{{ a.status }}</span></td>
         <td>
+            {% if a.status in next_status %}
             <form class="status-form" method="post" action="{{ url_for('change_status', app_id=a.id) }}">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                <select name="status">
-                    {% for s in statuses %}
-                    <option {% if s == a.status %}selected{% endif %}>{{ s }}</option>
-                    {% endfor %}
-                </select>
-                <button type="submit">Сохранить</button>
+                <input type="hidden" name="status" value="{{ next_status[a.status] }}">
+                <button type="submit">{{ 'Назначить мероприятие' if a.status == 'Новая' else 'Завершить' }}</button>
             </form>
+            {% else %}
+            —
+            {% endif %}
         </td>
     </tr>
     {% else %}
